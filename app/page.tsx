@@ -1,5 +1,6 @@
 "use client";
 
+import GardenGame from "./GardenGame";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
@@ -213,6 +214,7 @@ export default function Home() {
   const [selectedVoiceURI, setSelectedVoiceURI] = useState("");
   const [thorstenStatus, setThorstenStatus] = useState("Noch nicht geladen. Beim ersten Einsatz werden Sprachmodell und Rechenkern heruntergeladen.");
   const [showDice, setShowDice] = useState(false);
+  const [showGarden, setShowGarden] = useState(false);
   const [showDiceSettings, setShowDiceSettings] = useState(false);
   const [diceCount, setDiceCount] = useState(2);
   const [diceValues, setDiceValues] = useState<number[]>([1, 1]);
@@ -463,6 +465,8 @@ export default function Home() {
           <div className="clock-readout">{String(Math.floor(clockMinutes/60)%12||12).padStart(2,"0")}:{String(clockMinutes%60).padStart(2,"0")} Uhr</div>
           <button className="clock-speak-button" onClick={() => { void speak(germanClockAnnouncement(clockMinutes)); }}>Uhrzeit vorlesen</button>
         </section>
+      ) : showGarden ? (
+        <GardenGame onBack={() => setShowGarden(false)} />
       ) : showDice ? (
         <section className="dice-game">
           <div className="game-toolbar">
@@ -503,6 +507,7 @@ export default function Home() {
           </button>
           <button className="start-tile tile-rose" onClick={() => { setClockMinutes(180); setShowClock(true); }} aria-label="Uhrzeit-Spiel starten"><span className="tile-symbol">◷</span><span className="tile-number">Uhrzeit</span></button>
           <button className="start-tile tile-lilac" onClick={() => { setDiceValues([1, 1]); setShowDice(true); }} aria-label="Würfel öffnen"><span className="tile-symbol">⚄</span><span className="tile-number">Würfeln</span></button>
+          <button className="start-tile tile-garden" onClick={() => setShowGarden(true)} aria-label="Mein kleiner Garten öffnen"><span className="tile-symbol">🌱</span><span className="tile-number">Garten</span></button>
           </div>
         </div>
       )) : gameMode === "numbers" ? (
