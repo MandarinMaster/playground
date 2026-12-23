@@ -96,6 +96,7 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
   const formatTime = (ms: number) => {
     const seconds = Math.max(0, Math.ceil(ms / 1000));
     return seconds >= 60 ? Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0") : seconds + " Sek.";
+  };
 
   return (
     <section className="garden-game">
