@@ -16,7 +16,9 @@ const CROPS: Crop[] = [
 ];
 const INITIAL: Save = { coins: 35, xp: 0, level: 1, beds: Array(4).fill(null), inventory: {}, plantedSeeds: 0 };
 const STORE = "playground-wurzelgarten-v1";
-const xpForNext = (level: number) => level * 35;\nconst xpAtLevel = (level: number) => 35 * (level - 1) * level / 2;\nconst levelForXp = (xp: number) => { let level = 1; while (xp >= xpAtLevel(level + 1)) level++; return level; };
+const xpForNext = (level: number) => level * 35;
+const xpAtLevel = (level: number) => 35 * (level - 1) * level / 2;
+const levelForXp = (xp: number) => { let level = 1; while (xp >= xpAtLevel(level + 1)) level++; return level; };
 
 export default function GardenGame({ onBack }: { onBack: () => void }) {
   const [save, setSave] = useState<Save>(INITIAL);
