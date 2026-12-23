@@ -16,7 +16,7 @@ const CROPS: Crop[] = [
 ];
 const INITIAL: Save = { coins: 35, xp: 0, level: 1, beds: Array(4).fill(null), inventory: {}, plantedSeeds: 0 };
 const STORE = "playground-wurzelgarten-v1";
-const xpForNext = (level: number) => level * 35;
+const xpForNext = (level: number) => level * 35;\nconst xpAtLevel = (level: number) => 35 * (level - 1) * level / 2;\nconst levelForXp = (xp: number) => { let level = 1; while (xp >= xpAtLevel(level + 1)) level++; return level; };
 
 export default function GardenGame({ onBack }: { onBack: () => void }) {
   const [save, setSave] = useState<Save>(INITIAL);
@@ -44,7 +44,7 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
   useEffect(() => { const timer = window.setInterval(() => setNow(Date.now()), 1000); return () => window.clearInterval(timer); }, []);
 
   const cropById = (id: string) => CROPS.find(c => c.id === id)!;
-  const xpProgress = save.xp % xpForNext(save.level);
+  const xpProgress = save.xp - xpAtLevel(save.level);
   const levelProgress = Math.min(100, xpProgress / xpForNext(save.level) * 100);
   const readyCount = save.beds.filter((bed): bed is NonNullable<Bed> => !!bed && now >= bed.plantedAt + cropById(bed.crop).seconds * 1000).length;
   const unlocked = CROPS.filter(c => c.unlock <= save.level);
@@ -72,7 +72,7 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
     const beds = [...save.beds]; beds[index] = null;
     const inventory = { ...save.inventory, [crop.id]: (save.inventory[crop.id] ?? 0) + 3 };
     const xp = save.xp + crop.xp;
-    const level = Math.max(save.level, Math.floor(xp / 35) + 1);
+    const level = Math.max(save.level, levelForXp(xp));
     update({ beds, inventory, xp, level });
     setNotice("Ernte! 3 " + crop.name + (level > save.level ? " – Levelaufstieg!" : " gesammelt."));
   }
