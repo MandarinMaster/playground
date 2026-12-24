@@ -2,20 +2,35 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-type Crop = { id: string; name: string; emoji: string; seed: number; sell: number; seconds: number; xp: number; unlock: number };
+type Crop = { id: string; name: string; emoji: string; seed: number; sell: number; seconds: number; xp: number; unlock: number; yield: number };
 type Bed = { crop: string; plantedAt: number } | null;
 type Save = { coins: number; xp: number; level: number; beds: Bed[]; inventory: Record<string, number>; plantedSeeds: number; };
 const CROPS: Crop[] = [
-  { id: "carrot", name: "Karotte", emoji: "🥕", seed: 2, sell: 5, seconds: 45, xp: 3, unlock: 1 },
-  { id: "lettuce", name: "Salat", emoji: "🥬", seed: 3, sell: 7, seconds: 70, xp: 4, unlock: 1 },
-  { id: "radish", name: "Radieschen", emoji: "🌶️", seed: 4, sell: 9, seconds: 100, xp: 5, unlock: 2 },
-  { id: "strawberry", name: "Erdbeere", emoji: "🍓", seed: 6, sell: 14, seconds: 150, xp: 7, unlock: 2 },
-  { id: "tomato", name: "Tomate", emoji: "🍅", seed: 8, sell: 18, seconds: 210, xp: 9, unlock: 3 },
-  { id: "pumpkin", name: "Kürbis", emoji: "🎃", seed: 12, sell: 29, seconds: 300, xp: 13, unlock: 4 },
-  { id: "sunflower", name: "Sonnenblume", emoji: "🌻", seed: 15, sell: 36, seconds: 390, xp: 16, unlock: 5 },
-  { id: "apple", name: "Apfel", emoji: "🍎", seed: 20, sell: 48, seconds: 3600, xp: 22, unlock: 8 },
-  { id: "pear", name: "Birne", emoji: "🍐", seed: 22, sell: 52, seconds: 3600, xp: 23, unlock: 8 },
-  { id: "cherry", name: "Kirsche", emoji: "🍒", seed: 25, sell: 60, seconds: 3600, xp: 25, unlock: 8 },
+  { id: "carrot", name: "Karotte", emoji: "🥕", seed: 1, sell: 1, seconds: 600, xp: 2, unlock: 1, yield: 2 },
+  { id: "lettuce", name: "Salat", emoji: "🥬", seed: 1, sell: 1, seconds: 840, xp: 2, unlock: 1, yield: 2 },
+  { id: "cucumber", name: "Gurke", emoji: "🥒", seed: 2, sell: 2, seconds: 2400, xp: 5, unlock: 2, yield: 4 },
+  { id: "radish", name: "Radieschen", emoji: "🌶️", seed: 2, sell: 2, seconds: 3000, xp: 6, unlock: 2, yield: 3 },
+  { id: "strawberry", name: "Erdbeere", emoji: "🍓", seed: 4, sell: 4, seconds: 7200, xp: 12, unlock: 3, yield: 4 },
+  { id: "tomato", name: "Tomate", emoji: "🍅", seed: 5, sell: 5, seconds: 8400, xp: 14, unlock: 3, yield: 4 },
+  { id: "onion", name: "Zwiebel", emoji: "🧅", seed: 18, sell: 18, seconds: 28800, xp: 48, unlock: 4, yield: 4 },
+  { id: "spinach", name: "Spinat", emoji: "🥬", seed: 21, sell: 21, seconds: 33600, xp: 56, unlock: 4, yield: 4 },
+  { id: "calendula", name: "Ringelblume", emoji: "🌼", seed: 18, sell: 18, seconds: 21600, xp: 36, unlock: 5, yield: 4 },
+  { id: "cauliflower", name: "Blumenkohl", emoji: "🥦", seed: 38, sell: 38, seconds: 60000, xp: 100, unlock: 5, yield: 4 },
+  { id: "potato", name: "Kartoffel", emoji: "🥔", seed: 36, sell: 36, seconds: 57600, xp: 96, unlock: 6, yield: 4 },
+  { id: "garlic", name: "Knoblauch", emoji: "🧄", seed: 51, sell: 51, seconds: 79200, xp: 132, unlock: 6, yield: 4 },
+  { id: "broccoli", name: "Brokkoli", emoji: "🥦", seed: 45, sell: 45, seconds: 72000, xp: 120, unlock: 7, yield: 4 },
+  { id: "pepper", name: "Paprika", emoji: "🫑", seed: 73, sell: 73, seconds: 144000, xp: 240, unlock: 7, yield: 5 },
+  { id: "sunflower", name: "Sonnenblume", emoji: "🌻", seed: 15, sell: 15, seconds: 18000, xp: 30, unlock: 8, yield: 3 },
+  { id: "asparagus", name: "Spargel", emoji: "🌱", seed: 78, sell: 78, seconds: 151200, xp: 504, unlock: 8, yield: 5 },
+  { id: "eggplant", name: "Aubergine", emoji: "🍆", seed: 89, sell: 89, seconds: 172800, xp: 288, unlock: 9, yield: 5 },
+  { id: "zucchini", name: "Zucchini", emoji: "🥒", seed: 110, sell: 110, seconds: 172800, xp: 288, unlock: 9, yield: 4 },
+  { id: "blueberry", name: "Heidelbeere", emoji: "🫐", seed: 50, sell: 50, seconds: 115200, xp: 192, unlock: 10, yield: 6 },
+  { id: "raspberry", name: "Himbeere", emoji: "🫐", seed: 76, sell: 76, seconds: 172800, xp: 288, unlock: 10, yield: 5 },
+  // Vorhandene Speicherstände bleiben kompatibel; diese Sorten sind spätere Freischaltungen.
+  { id: "pumpkin", name: "Kürbis", emoji: "🎃", seed: 120, sell: 120, seconds: 86400, xp: 144, unlock: 11, yield: 4 },
+  { id: "apple", name: "Apfel", emoji: "🍎", seed: 140, sell: 140, seconds: 172800, xp: 288, unlock: 11, yield: 5 },
+  { id: "pear", name: "Birne", emoji: "🍐", seed: 145, sell: 145, seconds: 172800, xp: 288, unlock: 12, yield: 5 },
+  { id: "cherry", name: "Kirsche", emoji: "🍒", seed: 150, sell: 150, seconds: 172800, xp: 288, unlock: 12, yield: 5 },
 ];
 const INITIAL: Save = { coins: 35, xp: 0, level: 1, beds: Array(4).fill(null), inventory: {}, plantedSeeds: 0 };
 const STORE = "playground-wurzelgarten-v1";
@@ -75,11 +90,11 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
     const crop = cropById(bed.crop);
     if (now < bed.plantedAt + crop.seconds * 1000) return;
     const beds = [...save.beds]; beds[index] = null;
-    const inventory = { ...save.inventory, [crop.id]: (save.inventory[crop.id] ?? 0) + 3 };
+    const inventory = { ...save.inventory, [crop.id]: (save.inventory[crop.id] ?? 0) + crop.yield };
     const xp = save.xp + crop.xp;
     const level = Math.max(save.level, levelForXp(xp));
     update({ beds, inventory, xp, level });
-    setNotice("Ernte! 3 " + crop.name + (level > save.level ? " – Levelaufstieg!" : " gesammelt."));
+    setNotice("Ernte! " + crop.yield + " " + crop.name + (level > save.level ? " – Levelaufstieg!" : " gesammelt."));
   }
   function sell(crop: Crop, amount: number) {
     const have = save.inventory[crop.id] ?? 0;
@@ -130,7 +145,7 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
             return <button key={index} className={"garden-bed " + (bed ? "planted" : "empty") + (ready ? " ready" : "")} onClick={() => bed ? harvest(index) : plant(index)}>
               <span className="bed-crop">{!bed ? "＋" : ready ? crop!.emoji : stage === 0 ? "🌱" : stage === 1 ? "🌿" : "🌳"}</span>
               <b>{!bed ? "Freies Beet" : crop!.name}</b>
-              <small>{!bed ? "Antippen zum Säen" : ready ? "Ernten! +3" : "Wächst noch " + formatTime(remaining)}</small>
+              <small>{!bed ? "Antippen zum Säen" : ready ? "Ernten! +" + crop!.yield : "Wächst noch " + formatTime(remaining)}</small>
               {bed && <i className="bed-progress"><span style={{ width: Math.max(0, Math.min(100, (1 - remaining / (crop!.seconds * 1000)) * 100)) + "%" }} /></i>}
             </button>;
           })}</div>
@@ -140,7 +155,7 @@ export default function GardenGame({ onBack }: { onBack: () => void }) {
         {save.beds.length < 12 && <button className="garden-expand" disabled={save.coins < 45 + (save.beds.length - 4) * 25} onClick={expand}>➕ Beet erweitern – {45 + (save.beds.length - 4) * 25} Münzen</button>}
       </>}
 
-      {tab === "shop" && <div className="garden-crop-list"><h2>🌱 Saatgutladen</h2><p>Kaufe Samen und pflanze sie in deinem Garten. Jede Ernte bringt drei Stück Gemüse.</p>{CROPS.map(c => <article key={c.id} className={"garden-crop-card " + (c.unlock > save.level ? "locked" : "")}><span>{c.emoji}</span><div><b>{c.name}</b><small>{c.unlock > save.level ? "Ab Level " + c.unlock : "Wachstum: " + formatTime(c.seconds * 1000) + " · Ernte: 3 Stück"}</small></div><strong>{c.seed} 🪙</strong>{c.unlock > save.level && <em>🔒</em>}</article>)}</div>}
+      {tab === "shop" && <div className="garden-crop-list"><h2>🌱 Saatgutladen</h2><p>Kaufe Samen und pflanze sie in deinem Garten. Jede Ernte bringt drei Stück Gemüse.</p>{CROPS.map(c => <article key={c.id} className={"garden-crop-card " + (c.unlock > save.level ? "locked" : "")}><span>{c.emoji}</span><div><b>{c.name}</b><small>{c.unlock > save.level ? "Ab Level " + c.unlock : "Wachstum: " + formatTime(c.seconds * 1000) + " · Ernte: " + c.yield + " Stück"}</small></div><strong>{c.seed} 🪙</strong>{c.unlock > save.level && <em>🔒</em>}</article>)}</div>}
 
       {tab === "market" && <div className="garden-crop-list"><h2>🏪 Dein Marktstand</h2><p>Verkaufe deine Ernte und verdiene Münzen für neue Samen und Beete.</p>{CROPS.filter(c => (save.inventory[c.id] ?? 0) > 0).length === 0 ? <div className="garden-empty">Dein Lager ist noch leer. Ernte zuerst ein paar Pflanzen!</div> : CROPS.filter(c => (save.inventory[c.id] ?? 0) > 0).map(c => <article key={c.id} className="garden-crop-card"><span>{c.emoji}</span><div><b>{c.name}</b><small>Im Lager: {save.inventory[c.id]} · {c.sell} Münzen pro Stück</small></div><button onClick={() => sell(c,1)}>1 verkaufen</button><button onClick={() => sell(c,save.inventory[c.id])}>Alle</button></article>)}</div>}
 
