@@ -13,6 +13,9 @@ const CROPS: Crop[] = [
   { id: "tomato", name: "Tomate", emoji: "🍅", seed: 8, sell: 18, seconds: 210, xp: 9, unlock: 3 },
   { id: "pumpkin", name: "Kürbis", emoji: "🎃", seed: 12, sell: 29, seconds: 300, xp: 13, unlock: 4 },
   { id: "sunflower", name: "Sonnenblume", emoji: "🌻", seed: 15, sell: 36, seconds: 390, xp: 16, unlock: 5 },
+  { id: "apple", name: "Apfel", emoji: "🍎", seed: 20, sell: 48, seconds: 3600, xp: 22, unlock: 8 },
+  { id: "pear", name: "Birne", emoji: "🍐", seed: 22, sell: 52, seconds: 3600, xp: 23, unlock: 8 },
+  { id: "cherry", name: "Kirsche", emoji: "🍒", seed: 25, sell: 60, seconds: 3600, xp: 25, unlock: 8 },
 ];
 const INITIAL: Save = { coins: 35, xp: 0, level: 1, beds: Array(4).fill(null), inventory: {}, plantedSeeds: 0 };
 const STORE = "playground-wurzelgarten-v1";
