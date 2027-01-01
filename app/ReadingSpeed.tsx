@@ -34,7 +34,7 @@ const additionalTexts = [
       "Am Eröffnungstag kamen viele Menschen in den alten Turm. Die Hafenmeisterin zeigte die neuen Karten, und Hannes erzählte von Nächten, in denen das Wetter besonders schwierig gewesen war. Mara stand neben dem Tisch mit den Heften und führte die Besucher durch ihre Ausstellung. Sie war ein wenig nervös, doch sobald sie anfing zu erzählen, vergaß sie ihre Aufregung. Am Fenster blieb eine ältere Frau stehen. Sie berichtete, dass das Licht des Turms sie als Kind beruhigt habe, wenn ihr Vater draußen auf See gewesen sei. Mara verstand, dass der Leuchtturm für jeden Menschen eine andere Bedeutung hatte.",
       "Am Abend gingen Mara und Hannes noch einmal hinauf zur Laterne. Die Sonne sank hinter den Wolken, und die ersten Lichter im Dorf gingen an. Obwohl die alte Anlage nicht mehr in Betrieb war, konnte Mara sich vorstellen, wie ihr Strahl früher über das dunkle Wasser geglitten war. „Ein Leuchtturm zeigt den Weg“, sagte Hannes, „aber Menschen müssen trotzdem aufmerksam bleiben und gute Entscheidungen treffen.“ Mara dachte an die Karten, die Notizen und die vielen Fragen, die sie noch hatte. Das Geheimnis des Leuchtturms war kein Schatz aus Gold. Es war das Wissen vieler Menschen, das sorgfältig bewahrt und weitergegeben worden war."
     ]
-  }
+  },
   {
     "title": "Eine Reise mit dem Zug",
     "paragraphs": [
