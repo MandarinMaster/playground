@@ -54,8 +54,7 @@ const additionalTexts = [
       "Auf dem Rückweg sprachen sie darüber, was eine Zugreise angenehm macht. Jonas fand es spannend, dass man während der Fahrt lesen, aus dem Fenster schauen oder mit anderen Menschen sprechen konnte. Seine Tante meinte, dass Züge außerdem viele Menschen gleichzeitig befördern und dabei oft weniger Platz benötigen als einzelne Autos. Natürlich müsse man Fahrpläne beachten und manchmal Geduld haben, wenn etwas nicht nach Plan laufe. Jonas dachte an die Verzögerung vom Vortag. Sie hatte ihn zuerst geärgert, aber am Ende war alles gut gegangen. Er hatte gelernt, dass man mit Ruhe und ein wenig Vorbereitung auch unerwartete Situationen meistern kann.",
       "Als sie am Bahnhof ankamen, war noch Zeit bis zur Rückfahrt. Jonas kaufte eine Postkarte mit einem Bild der Berge. Er wollte sie seinen Eltern schicken und ihnen von seiner ersten allein bewältigten Reise erzählen. Auf der Rückfahrt setzte er sich wieder ans Fenster. Die Landschaft zog langsam vorbei, und er erkannte einige Orte vom Hinweg. In seinem Notizheft sammelten sich inzwischen Fahrkarten, kleine Zeichnungen und kurze Beschreibungen. Jonas wusste, dass er diese Reise nicht so schnell vergessen würde. Nicht nur das Ziel war besonders gewesen, sondern auch alles, was unterwegs passiert war."
     ]
-  }
-
+  },
   {
     "title": "Wie ein Wald entsteht",
     "paragraphs": [
