@@ -1,6 +1,7 @@
 "use client";
 
 import GardenGame from "./GardenGame";
+import ReadingSpeed from "./ReadingSpeed";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
@@ -215,6 +216,7 @@ export default function Home() {
   const [thorstenStatus, setThorstenStatus] = useState("Noch nicht geladen. Beim ersten Einsatz werden Sprachmodell und Rechenkern heruntergeladen.");
   const [showDice, setShowDice] = useState(false);
   const [showGarden, setShowGarden] = useState(false);
+  const [showReading, setShowReading] = useState(false);
   const [showDiceSettings, setShowDiceSettings] = useState(false);
   const [diceCount, setDiceCount] = useState(2);
   const [diceValues, setDiceValues] = useState<number[]>([1, 1]);
@@ -409,7 +411,9 @@ export default function Home() {
 
   return (
     <main className="start-screen">
-      {showLibrary ? (
+      {showReading ? (
+        <ReadingSpeed onBack={() => setShowReading(false)} />
+      ) : showLibrary ? (
         <section className={`library-screen${showLowercaseInLibrary ? " show-lowercase" : ""}`}>
           <div className="game-toolbar"><button className="game-back" onClick={() => setShowLibrary(false)}>← Zurück</button><span className="game-label">BUCHSTABEN-EINSTELLUNGEN</span></div>
           <h1 className="game-prompt">Buchstaben verwalten</h1><p className="game-hint">Lege fest, welche Buchstaben im Buchstabenspiel vorkommen dürfen.</p>
@@ -508,6 +512,7 @@ export default function Home() {
           <button className="start-tile tile-rose" onClick={() => { setClockMinutes(180); setShowClock(true); }} aria-label="Uhrzeit-Spiel starten"><span className="tile-symbol">◷</span><span className="tile-number">Uhrzeit</span></button>
           <button className="start-tile tile-lilac" onClick={() => { setDiceValues([1, 1]); setShowDice(true); }} aria-label="Würfel öffnen"><span className="tile-symbol">⚄</span><span className="tile-number">Würfeln</span></button>
           <button className="start-tile tile-garden" onClick={() => setShowGarden(true)} aria-label="Mein kleiner Garten öffnen"><span className="tile-symbol">🌱</span><span className="tile-number">Garten</span></button>
+          <button className="start-tile tile-reading" onClick={() => setShowReading(true)} aria-label="Lesetempo öffnen"><span className="tile-symbol">📖</span><span className="tile-number">Lesetempo</span></button>
           </div>
         </div>
       )) : gameMode === "numbers" ? (
