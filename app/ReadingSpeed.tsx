@@ -103,7 +103,7 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
 
       <label className="reading-select-label" htmlFor="reading-text-select">Lesetext auswählen</label>
       <select id="reading-text-select" className="reading-text-select" value={selectedTextIndex} onChange={(event) => selectText(Number(event.target.value))}>
-        {readingTexts.map((item, index) => <option key={item.title} value={index}>{item.title} · {item.paragraphs.join(" ").trim().split(/\\s+/).length} Wörter</option>)}
+        {readingTexts.map((item, index) => <option key={item.title} value={index}>{item.title} · {item.paragraphs.join(" ").trim().split(/\s+/).length} Wörter</option>)}
       </select>
 
       <button className="reading-start-button" onClick={start} disabled={startedAt !== null && !finished}>
