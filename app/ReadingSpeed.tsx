@@ -38,8 +38,8 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
   const [elapsed, setElapsed] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  const text = useMemo(() => paragraphs.join("\\n\\n"), [paragraphs]);
-  const wordCount = useMemo(() => text.trim().split(/\\s+/).filter(Boolean).length, [text]);
+  const text = useMemo(() => paragraphs.join("\n\n"), [paragraphs]);
+  const wordCount = useMemo(() => text.trim().split(/\s+/).filter(Boolean).length, [text]);
 
   useEffect(() => {
     if (startedAt === null || finished) return;
@@ -92,7 +92,7 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
           <div className="reading-result" aria-live="polite">
             <span>Dein Lesetempo</span>
             <strong>{wordsPerMinute} <small>Wörter pro Minute</small></strong>
-            <p>{wordCount} Wörter in {formatTime(elapsed)} Minutenzeit.</p>
+            <p>{wordCount} Wörter · Lesezeit: {formatTime(elapsed)}</p>
             <button className="reading-again-button" onClick={newText}>Neuen Text laden</button>
           </div>
         )}
