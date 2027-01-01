@@ -17,6 +17,35 @@ const readingParagraphs = [
   "Auf dem Rückweg wurde der Himmel langsam orange. Am Bach waren die Enten wieder zu sehen, diesmal ruhten sie am Ufer. Auf dem Marktplatz schloss der Bäcker gerade seinen Laden. Die Katze lag noch immer am Brunnen, hatte aber den Platz gewechselt und saß nun auf einer warmen Steinplatte. Lina blieb kurz stehen und winkte ihr zu. Zu Hause erzählte sie ihrer Familie von der neuen Bank und dem Notizblock. Noch vor dem Abendessen schrieb sie eine zweite Beobachtung auf: Ein guter Tag muss nicht laut oder aufregend sein. Manchmal reicht es, aufmerksam durch die Welt zu gehen."
 ];
 
+const additionalTexts = [
+  {
+    "title": "Das Geheimnis des Leuchtturms",
+    "paragraphs": [
+      "Einige Tage später durfte Mara gemeinsam mit der Hafenmeisterin die alten Karten vergleichen. Sie legten eine aktuelle Seekarte neben die Zeichnung ihres Großonkels. Dabei stellten sie fest, dass sich eine Sandbank in den vergangenen Jahren deutlich verschoben hatte. Die Hafenmeisterin erklärte, dass Strömungen und Stürme den Meeresboden verändern können. Deshalb müssen sichere Fahrwege regelmäßig überprüft werden. Mara verstand, dass die Notizen ihres Großonkels nicht nur Erinnerungen waren. Sie enthielten Hinweise, die auch heute noch nützlich sein konnten. Die Gemeinde beschloss, besonders wichtige Beobachtungen in die neue Sammlung aufzunehmen.",
+      "Für Mara wurde der Leuchtturm bald zu einem zweiten Klassenzimmer. Sie lernte, wie man alte Schrift entziffert, Karten vergleicht und Informationen sorgfältig überprüft. Nicht jede Notiz war eindeutig, und manchmal musste sie mehrere Einträge nebeneinanderlegen, um eine Erklärung zu finden. Ihr Großonkel zeigte ihr, wie wichtig es ist, zwischen einer Beobachtung und einer Vermutung zu unterscheiden. Wenn er früher einen ungewöhnlichen Wellengang gesehen hatte, schrieb er genau auf, wann und bei welchem Wetter das geschehen war. So konnten andere später beurteilen, ob sich ein Muster erkennen ließ."
+    ]
+  },
+  {
+    "title": "Eine Reise mit dem Zug",
+    "paragraphs": [
+      "Im Haus ihrer Tante angekommen, packte Jonas zuerst seine Sachen aus. Dabei bemerkte er, dass er eine kleine Fahrkarte vom ersten Bahnhof aufgehoben hatte. Er legte sie in das Notizheft und schrieb das Datum daneben. Seine Tante schlug vor, am nächsten Tag mit einem Regionalzug zu einem Aussichtspunkt zu fahren. Dort gab es einen kurzen Wanderweg und eine alte Berghütte. Jonas freute sich, denn so konnte er die Strecke noch einmal aus einer anderen Perspektive erleben. Gemeinsam prüften sie den Fahrplan und überlegten, wie viel Zeit sie für den Spaziergang brauchen würden.",
+      "Am nächsten Morgen war der Himmel klar. Am Bahnhof kauften sie Fahrkarten am Automaten und warteten auf dem richtigen Bahnsteig. Jonas las die Anzeige sorgfältig und bemerkte, dass der Zug heute von einem anderen Gleis abfuhr. Er sagte seiner Tante Bescheid, bevor sie auf die falsche Seite wechselten. Während der Fahrt erklärte sie ihm, wie man einen Fahrplan liest und Umsteigezeiten einschätzt. Jonas erkannte, dass gute Vorbereitung eine Reise leichter macht. Trotzdem bleibt immer Platz für Überraschungen. Als sie ausstiegen, wehte ein kräftiger Wind über den Bahnsteig, und in der Ferne zogen bereits neue Wolken auf."
+    ]
+  },
+  {
+    "title": "Wie ein Wald entsteht",
+    "paragraphs": [
+      "Besonders deutlich wird die Bedeutung eines Waldes, wenn man ihn mit einer offenen Fläche vergleicht. Nach einem kräftigen Regenschauer kann Wasser auf einem unbewachsenen Hang schnell abfließen und Erde mitnehmen. Zwischen Bäumen bremsen Blätter, Äste und der Waldboden das Wasser. Ein Teil versickert und füllt den Bodenwasserspeicher auf. Davon profitieren Pflanzen auch dann noch, wenn es einige Tage nicht regnet. Gleichzeitig bietet der Wald vielen Tieren Rückzugsräume. Manche Arten brauchen alte Bäume mit Höhlen, andere leben in feuchten Mulden oder auf sonnigen Lichtungen. Je abwechslungsreicher ein Wald ist, desto mehr unterschiedliche Lebensräume kann er bieten.",
+      "Auch die Jahreszeiten prägen das Leben im Wald. Im Frühling nutzen viele Pflanzen das Licht, bevor die Baumkronen dicht werden. Im Sommer suchen Tiere Schatten und Wasserstellen. Im Herbst fallen Blätter zu Boden und werden von kleinen Lebewesen zerkleinert. Im Winter verlangsamen viele Pflanzen ihr Wachstum, während einige Tiere Vorräte nutzen oder geschützte Plätze aufsuchen. Diese Veränderungen gehören zum natürlichen Rhythmus. Wer zu verschiedenen Jahreszeiten denselben Weg geht, entdeckt deshalb immer wieder etwas Neues. Ein Wald ist nie ganz gleich, auch wenn die Wege und Bäume vertraut erscheinen."
+    ]
+  }
+];
+
+const readingTexts = [
+  { title: "Ein Tag im Garten", paragraphs: readingParagraphs },
+  ...additionalTexts,
+];
+
 function shuffleParagraphs() {
   const copy = [...readingParagraphs];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -35,7 +64,8 @@ function formatTime(milliseconds: number) {
 }
 
 export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
-  const [paragraphs, setParagraphs] = useState(readingParagraphs);
+  const [selectedTextIndex, setSelectedTextIndex] = useState(0);
+  const [paragraphs, setParagraphs] = useState(readingTexts[0].paragraphs);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [finished, setFinished] = useState(false);
@@ -63,8 +93,9 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
     setFinished(true);
   }
 
-  function newText() {
-    setParagraphs(shuffleParagraphs());
+  function selectText(index: number) {
+    setSelectedTextIndex(index);
+    setParagraphs(readingTexts[index].paragraphs);
     setStartedAt(null);
     setElapsed(0);
     setFinished(false);
@@ -78,6 +109,11 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
         <button className="game-back" onClick={onBack}>← Zurück</button>
         <span className="game-label">LESETEMPO</span>
       </div>
+
+      <label className="reading-select-label" htmlFor="reading-text-select">Lesetext auswählen</label>
+      <select id="reading-text-select" className="reading-text-select" value={selectedTextIndex} onChange={(event) => selectText(Number(event.target.value))}>
+        {readingTexts.map((item, index) => <option key={item.title} value={index}>{item.title} · {item.paragraphs.join(" ").trim().split(/\\s+/).length} Wörter</option>)}
+      </select>
 
       <button className="reading-start-button" onClick={start} disabled={startedAt !== null && !finished}>
         {finished ? "Noch einmal starten" : startedAt === null ? "Stoppuhr starten" : "Läuft …"}
@@ -95,7 +131,7 @@ export default function ReadingSpeed({ onBack }: { onBack: () => void }) {
             <span>Dein Lesetempo</span>
             <strong>{wordsPerMinute} <small>Wörter pro Minute</small></strong>
             <p>{wordCount} Wörter · Lesezeit: {formatTime(elapsed)}</p>
-            <button className="reading-again-button" onClick={newText}>Neuen Text laden</button>
+            <button className="reading-again-button" onClick={start}>Diesen Text erneut lesen</button>
           </div>
         )}
       </div>
