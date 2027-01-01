@@ -46,15 +46,6 @@ const readingTexts = [
   ...additionalTexts,
 ];
 
-function shuffleParagraphs() {
-  const copy = [...readingParagraphs];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 function formatTime(milliseconds: number) {
   const total = Math.floor(milliseconds / 1000);
   const minutes = Math.floor(total / 60);
